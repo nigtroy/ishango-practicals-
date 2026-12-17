@@ -1,0 +1,49 @@
+[project]
+name = "ishango-practicals"
+version = "0.1.0"
+description = "Practicals for the Ishango production ML course: UIs, LLM fundamentals, agents, RAG and multi-agent systems"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2",
+    "pandas>=2.2",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+    "pydantic>=2.8",
+]
+
+# Each lecture's extra libraries live in their own group, so you only install what you need:
+#   uv sync --group llm          (Lecture 12)
+#   uv sync --all-groups         (everything)
+[dependency-groups]
+dev = [
+    "ipython>=8.27",
+    "ruff>=0.8",
+    "pytest>=8.3",
+    "ipykernel>=7.4.0",
+]
+ui = ["gradio>=5", "streamlit>=1.40", "scikit-learn>=1.5"]
+llm = ["google-genai>=1.0", "tiktoken>=0.8", "gensim>=4.3.3"]
+agents = ["langchain>=1.0", "langchain-google-genai>=2.1", "langgraph>=1.0", "langsmith>=0.2"]
+rag = ["chromadb>=0.5"]
+mcp = ["mcp[cli]>=2"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/practicals"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
